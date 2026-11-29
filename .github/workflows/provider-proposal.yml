@@ -1,0 +1,100 @@
+name: Prepare official provider PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Registration or revision update
+        type: choice
+        options: [register, update]
+        required: true
+      provider_id:
+        description: Lower-case official provider ID
+        type: string
+        required: true
+      revision:
+        description: Full 40-character Git commit
+        type: string
+        required: true
+      manifest_path:
+        description: Manifest path relative to the repository
+        type: string
+        required: true
+      manifest_sha256:
+        description: SHA-256 of the exact manifest bytes
+        type: string
+        required: true
+      license_path:
+        description: License file path relative to the repository
+        type: string
+        required: true
+      issue_number:
+        description: Open submission issue number in FrilRegistry
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: provider-proposals
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'FrilLab/frilregistry' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Authorize dispatch and re-run actors
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          from importlib import import_module
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          proposal = import_module("provider-proposal")
+          maintainers = proposal.maintainers(Path(".github/CODEOWNERS").read_text())
+          for key in ("GITHUB_ACTOR", "GITHUB_TRIGGERING_ACTOR"):
+              proposal.require(os.environ[key].lower() in maintainers, "Maintainer dispatch required")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify pinned GitHub bytes with the published CLI
+        run: python3 scripts/provider-proposal.py "$RUNNER_TEMP/provider-evidence.json" node_modules/.bin/friladd
+        env:
+          PROVIDER_REQUEST: ${{ toJSON(inputs) }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provider-evidence
+          path: ${{ runner.temp }}/provider-evidence.json
+          if-no-files-found: error
+          overwrite: true
+
+  draft:
+    needs: verify
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    environment: provider-proposals
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: provider-evidence
+          path: ${{ runner.temp }}
+      - name: Create or reuse draft PR
+        run: |
+          test -n "$GH_TOKEN"
+          python3 scripts/open-provider-pr.py "$RUNNER_TEMP/provider-evidence.json"
+        env:
+          GH_TOKEN: ${{ secrets.PROVIDER_PR_TOKEN }}

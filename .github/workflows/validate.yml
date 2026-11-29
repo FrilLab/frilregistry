@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   validate:
@@ -14,11 +15,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          path: proposed
+          fetch-depth: 2
           persist-credentials: false
+      - name: Detect catalog changes against the PR base
+        if: github.event_name == 'pull_request'
+        id: catalog
+        working-directory: proposed
+        run: |
+          git rev-parse --verify HEAD^1
+          if git diff --quiet HEAD^1 HEAD -- registries.json; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.catalog.outputs.changed == 'true'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: reviewed-base
+          persist-credentials: false
+      - name: Check recorded approval using the protected base
+        if: steps.catalog.outputs.changed == 'true'
+        run: python3 reviewed-base/scripts/provider-review.py reviewed-base proposed
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Exercise provider registration, revision updates and CLI compatibility
+        working-directory: proposed
+        run: |
+          npm ci --ignore-scripts
+          python3 scripts/test-provider-automation.py
       - name: Validate schema, directory and admission policy
+        working-directory: proposed
         run: |
           python3 scripts/check-json-duplicates.py --self-test registries.json schema.json
           node scripts/validate-directory.mjs --self-test

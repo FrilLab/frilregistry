@@ -22,4 +22,4 @@ Static review covered the installed React component, its re-export and license. 
 
 - [PR #1](https://github.com/FrilLab/frilregistry/pull/1) added FrilCraft as a suspended candidate with preliminary review metadata.
 - [PR #3](https://github.com/FrilLab/frilregistry/pull/3) activated it before the admission documentation was reconciled. The PR contained no attributable independent approval.
-- [PR #7](https://github.com/FrilLab/frilregistry/pull/7) restored suspension and recorded the later, explicit approval for this exact revision. The reconciliation restores the active status using that approval and preserves the earlier record in Git history.
+- [PR #7](https://github.com/FrilLab/frilregistry/pull/7) restored suspension and recorded the later, explicit approval for this exact revision. [PR #8](https://github.com/FrilLab/frilregistry/pull/8) restored active status using that approval and preserved the earlier record in Git history.

@@ -1,0 +1,80 @@
+name: Official provider registration or update
+description: Submit a pinned FrilLab provider revision for human review
+body:
+  - type: markdown
+    attributes:
+      value: Community admissions are closed. Use public evidence only and keep credentials out of issues.
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options: [register, update]
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Tier
+      options: [official]
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider ID
+      description: Use the lower-case FrilLab repository name, starting with fril.
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Canonical GitHub repository
+      placeholder: https://github.com/FrilLab/fril…
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: Repository control and source provenance
+      description: Link ownership evidence and explain where the declared files came from, including generated or third-party material.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Full immutable Git commit
+    validations:
+      required: true
+  - type: input
+    id: manifest_path
+    attributes:
+      label: Repository-relative manifest path
+    validations:
+      required: true
+  - type: input
+    id: digest
+    attributes:
+      label: Manifest SHA-256
+      description: Hash the exact committed manifest bytes.
+    validations:
+      required: true
+  - type: input
+    id: license_path
+    attributes:
+      label: Repository-relative license path
+    validations:
+      required: true
+  - type: textarea
+    id: licensing
+    attributes:
+      label: Resource licenses and notices
+      description: Explain which licenses cover which files and disclose required notices or redistribution restrictions.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for change and review scope
+      description: Describe the resources, dependency pins, changes from the prior revision, and any review limitations.
+    validations:
+      required: true

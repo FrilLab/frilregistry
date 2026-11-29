@@ -5,6 +5,7 @@
     "build:static": "node scripts/build-static.mjs"
   },
   "devDependencies": {
+    "friladd": "0.2.3",
     "wrangler": "4.168.0"
   }
 }
