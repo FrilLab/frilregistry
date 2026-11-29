@@ -41,10 +41,10 @@ def valid_id(value):
 
 
 def valid_path(value):
-    return isinstance(value, str) and all(
-        re.fullmatch(r"[A-Za-z0-9._-]*[A-Za-z0-9_-]", part)
+    return isinstance(value, str) and len(value) <= 1500 and all(
+        part not in (".", "..") and re.fullmatch(r"[A-Za-z0-9._@-]+", part)
         for part in value.split("/")
-    ) and len(value) <= 1500
+    )
 
 
 def maintainers(codeowners):
@@ -191,7 +191,9 @@ def verify_manifest(root, request, stage, cli):
         require(isinstance(files, list) and 1 <= len(files) <= 256, "Invalid item files")
         for file in files:
             source = file["source"]
-            require(valid_path(source), "Unsafe resource source path")
+            require(valid_path(source) and all(
+                re.fullmatch(r"[A-Za-z0-9._-]*[A-Za-z0-9_-]", part) for part in source.split("/")
+            ), "Unsafe resource source path")
             blob_path = str(PurePosixPath(path).parent / source)
             if blob_path not in artifacts:
                 blob = stage(blob_path, min(100 * MIB if version == 2 else 10 * MIB, 512 * MIB - total))
@@ -199,7 +201,7 @@ def verify_manifest(root, request, stage, cli):
                 total += blob["size"]
     result = subprocess.run(
         [cli, "registry", "verify", "--registry", str(root / path), "--project", str(root), "--json"],
-        env={"PATH": os.environ["PATH"], "HOME": str(root.parent)}, cwd=root,
+        env={"PATH": os.environ["PATH"], "HOME": str(root.parent), "XDG_CONFIG_HOME": str(root.parent)}, cwd=root,
         capture_output=True, check=False, timeout=120,
     )
     # CLI diagnostics can include manifest strings. Keep them out of Actions commands.
