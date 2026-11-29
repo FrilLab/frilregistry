@@ -1,6 +1,6 @@
 # Contributing registry entries
 
-Anyone may propose an entry. A submission is not an approval, and validation checks never automatically publish it.
+FrilLab maintainers use the [official provider admission policy](ADMISSION-POLICY.md) for admissions and revision updates. Community admissions are closed. Independent custom registries can be configured directly in FrilAdd.
 
 Include all of the following in the issue/PR:
 
@@ -20,6 +20,8 @@ Maintainer admission procedure:
 2. Inspect the exact immutable manifest and all declared files; recalculate their hashes and check path safety.
 3. Review the license and provenance and record the review scope and limitations.
 4. Confirm the ID does not impersonate a reserved official namespace and no existing identity/source is shadowed.
-5. Review and merge the catalog change through protected `main`. Do not approve or merge a contributor's own submission on their behalf.
+5. Record the human approval of the exact revision and digest with the approving GitHub identity, UTC time, scope and limitations. Link the attributable approval from the directory's review metadata.
+6. Merge manually through a PR to protected `main` after human approval, passing required GitHub Actions `validate`, and resolution of all review conversations.
+7. Apply the same checks and record a fresh approval whenever the provider revision or manifest digest changes. Keep a candidate suspended while approval is pending. Use a reviewed status change for suspension and preserve the pinned identity and history.
 
-CI only validates local JSON/schema constraints and static URL form. It does not contact provider hosts, execute provider code, make security decisions, or merge changes. Community entries remain opt-in in FrilAdd and require consumer consent.
+CI validates local JSON, schema constraints and static URL form. Human review covers provider ownership, exact pinned bytes, provenance and security scope. Community consent rules apply to any community entries supported by the client if admissions reopen.

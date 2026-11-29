@@ -2,13 +2,13 @@
 
 This repository is the separately maintained static directory for FrilAdd public discovery. It is data only: there is no backend, database, account system, or dynamic registration API. Consumers use the versioned directory contract documented in `schema.json` and in the FrilAdd [public directory protocol](https://github.com/FrilLab/friladd/blob/main/docs/public-registry.md).
 
-The catalog is currently empty. A directory entry is a provenance and admission record, not a guarantee that provider content is safe. Inspect provider code before installing it. The proposed single-maintainer policy is draft-only in `ADMISSION-POLICY-PROPOSAL.md`; it does not alter current branch protection or authorize a provider.
+The production catalog lists [FrilCraft](admissions/frilcraft.md), a FrilLab-owned official provider. Its listing pins the reviewed source revision and exact manifest digest under the [official provider admission policy](ADMISSION-POLICY.md).
 
 ## Submit an entry
 
-Open a registry submission issue or pull request using the checklist in `CONTRIBUTING.md`. Entries are never accepted automatically. CI validates document shape and static URL policy only. It does not fetch provider URLs, execute provider code, or approve submissions. A FrilLab maintainer must independently verify repository ownership, immutable source revision, exact manifest digest, declared artifact hashes and paths, licensing/provenance, and security review notes before merging.
+FrilLab maintainers use the [contribution checklist](CONTRIBUTING.md) for official admissions and revision updates. Community admissions are closed. Consumers can configure [independent custom registries](https://github.com/FrilLab/friladd/blob/main/docs/public-registry.md) without a directory listing. Review records describe the scope of the review for specific pinned bytes. Consumers remain responsible for reviewing the code and dependencies they install.
 
-Only reviewed changes to `registries.json` on the protected `main` branch are published. Suspension changes an entry's status and does not delete consumer files. Corrections and rollback are reviewed JSON changes with normal Git history. The canonical endpoint is not yet deployed; see `DEPLOYMENT.md` for the prepared Cloudflare static deployment and exact verification gates.
+Maintainers publish reviewed changes to `registries.json` through protected `main`. Suspension blocks new use through the public directory and preserves existing consumer files. See [deployment and operations](DEPLOYMENT.md) for verification, suspension and rollback.
 
 ## Canonical endpoint
 
@@ -16,4 +16,4 @@ The fixed production endpoint is:
 
 `https://registry.frillab.com/registries.json`
 
-Clients must use their compiled canonical endpoint, not an endpoint supplied by a registry entry or user setting. This URL has not been verified live. No GitHub raw fallback is allowed; deployment and consumer qualification are separate release gates.
+Public discovery uses this fixed HTTPS endpoint. The [production deployment](https://github.com/FrilLab/frilregistry/actions/runs/46123431201) verified the response against the deployed commit. Maintain separate evidence for provider admission, live deployment and consumer qualification.

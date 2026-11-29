@@ -1,7 +1,7 @@
 # Security policy
 
-A public listing is not a safety guarantee. Admission review records identity, provenance, manifest bytes, declared paths/hashes, and review scope. It cannot prove code is harmless.
+Admission review covers identity, provenance, license, manifest bytes, declared paths and hashes, and security findings for the exact pinned source. Consumers are responsible for reviewing their installed code, build configuration and dependencies. The approval record states its scope and limitations.
 
-Do not submit credentials, private URLs, or executable validation workflows. CI performs bounded local document validation only and has no write token or provider-network access.
+Keep credentials, private URLs and executable validation workflows out of submissions. PR validation uses a read-only repository token and checks local files. Human admission review uses static inspection of the pinned source and supporting evidence from prior consumer checks.
 
 For a suspected malicious entry or directory compromise, use GitHub's private vulnerability reporting for this repository when available. If private reporting is unavailable, contact a FrilLab repository maintainer through GitHub before publishing details. Maintainers should suspend an affected entry promptly, preserve its Git history, investigate immutable provenance, and publish a reviewed correction or rollback.
