@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/FrilLab/frilregistry/blob/main/SECURITY.md
+    about: Use private reporting for a suspected compromised catalog or provider.
+  - name: Provider admission policy
+    url: https://github.com/FrilLab/frilregistry/blob/main/ADMISSION-POLICY.md
+    about: Review the requirements for official providers. Community admissions are closed.

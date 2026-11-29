@@ -47,3 +47,7 @@ Public discovery uses this fixed HTTPS endpoint. The [production deployment](htt
 - v0.1.1 covers reviewed provider proposals and developer and AI onboarding for FrilAdd v0.2.3. [Changelog](CHANGELOG.md)
 - v0.1.2 adds discovery pages for providers and resources from approved immutable snapshots. [Public Explorer](https://github.com/FrilLab/frilregistry/issues/5)
 - v0.2 Provider Portal is deferred pending demand and a separate decision. [Provider Portal](https://github.com/FrilLab/frilregistry/issues/6)
+
+## License
+
+FrilRegistry's original software and documentation are licensed under the [MIT License](LICENSE). Third-party material and provider-owned resources retain their own licenses and notices. Listing or approval in the directory does not relicense a provider's content or establish redistribution rights. Review the license and provenance at the exact provider revision before use.
