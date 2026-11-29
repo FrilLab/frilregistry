@@ -4,7 +4,7 @@
 
 `registries.json` in this repository is the source of truth. A reviewed commit is validated, copied byte-for-byte into a deployment-only `dist/` directory, and served as a Cloudflare Workers Static Asset. There is no Worker application code, database, R2 bucket, proxy, API, authentication service, contributor URL fetch, or executable provider code. GitHub stores reviewed source and runs CI; Cloudflare serves the static file at `https://registry.frillab.com/registries.json`.
 
-The configuration and workflow in this repository are prepared but are **not deployed**. DNS for `registry.frillab.com`, the Cloudflare zone and Worker, credentials, and a successful HTTPS response have not been verified. The interim GitHub raw endpoint is not the production endpoint. Do not describe the canonical endpoint as live until the verification checklist below passes.
+The endpoint is live. Each production deployment verifies the HTTPS response against the reviewed static asset. See the [FrilCraft admission record](admissions/frilcraft.md) for its status history and approval.
 
 Only `registries.json` and `_headers` are copied into `dist/`. The response declares `application/json; charset=utf-8`, `Cache-Control: public, max-age=60, must-revalidate`, `CDN-Cache-Control: public, max-age=60`, and `X-Content-Type-Options: nosniff`. Clients do not keep a stale directory fallback. Ordinary suspension propagation is bounded by the 60-second cache lifetime plus edge propagation; urgent suspensions require a targeted purge of the canonical URL and verification from multiple public resolvers/regions.
 
@@ -22,10 +22,12 @@ For an initial deployment, provision the Worker and custom domain using the revi
 
 1. `curl -sS -D headers.txt -o registries.json https://registry.frillab.com/registries.json` succeeds without redirects.
 2. TLS certificate validation succeeds; status is 200; `Content-Type` is `application/json`; cache headers have the configured 60-second freshness; and response bytes exactly match `registries.json` at the deployed source commit.
-3. `/registries.json` returns valid schema-v1 JSON; unknown paths return 404; HTTP does not serve content and no redirect points to another host.
-4. `fril registry discover --json` using a packed CLI succeeds from a clean environment. Record date, source commit, response headers, SHA-256, and CLI version in the FrilAdd release record.
+3. `/registries.json` returns valid schema-v1 JSON with the reviewed entry status and approval metadata. Verify that an unknown HTTPS path returns 404. Check that HTTP redirects to HTTPS on the canonical host or rejects the request. Record any deviation.
+4. `fril registry discover --json` using a packed CLI succeeds from a clean environment. Record the UTC verification time, source commit, validation and deployment runs, response headers, SHA-256 and CLI version in the FrilAdd release record.
 
 Do not mark the domain deployed based only on a successful Wrangler command. Deployment and public HTTPS response verification are separate gates.
+
+On 2026-11-29, the canonical HTTPS endpoint passed the byte and header check for `09048c5`. Plain HTTP returned the same JSON with status 200, so the host still needs to meet the HTTPS-only expectation. Clients use the canonical HTTPS URL.
 
 ## Suspension, rollback, and incident response
 

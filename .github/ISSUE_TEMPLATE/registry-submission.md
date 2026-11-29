@@ -1,12 +1,14 @@
 ---
 name: Registry submission
-about: Propose a provider registry for maintainer review
+about: Record a FrilLab official provider admission or revision update
 labels: registry-submission
 ---
 
 ## Provider identity
+Community admissions are closed. Use this template for FrilLab-owned official providers.
+
 - Registry ID:
-- Tier (official or community):
+- Tier (official):
 - Publisher identity:
 - Repository:
 - Ownership evidence:
@@ -24,4 +26,4 @@ labels: registry-submission
 - Dependencies and package requirements:
 
 ## Maintainer notes
-A submission is not approved by opening an issue. No provider code is run during admission.
+Record the human approval of the exact revision and manifest digest on the protected-main PR. Link the approval, including the UTC timestamp, approving GitHub identity, scope and limitations. Admission uses static source review and prior consumer verification evidence.

@@ -9,13 +9,13 @@
       "repository": "https://github.com/FrilLab/frilcraft",
       "publisher": "github:FrilLab",
       "tier": "official",
-      "status": "suspended",
+      "status": "active",
       "reviewedRevision": "a5e57a4cda0a12c4dcce906ea98d20a94f1346a5",
       "manifestSha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
       "review": {
-        "reviewedAt": "2026-11-27T12:05:00Z",
+        "reviewedAt": "2026-11-29T08:08:39Z",
         "reviewer": "mors119",
-        "notes": "Preliminary provenance, manifest, path, hash, and source review only. FrilCraft CI's consumer installation check passed at this exact source revision. The entry remains suspended until a second FrilLab maintainer independently reviews and approves activation. Source uses React state and static Tailwind classes, imports cn, performs no network or process execution, and is MIT licensed; consumer dependencies are not installed by FrilAdd."
+        "notes": "Single-maintainer approval for this exact revision and manifest digest. Scope: FrilLab ownership, immutable provenance, exact manifest bytes, declared file paths, hashes and byte counts, MIT license, static source security review, consumer requirements and prior install evidence. Scope excludes consumer dependencies, build configuration, callbacks and other revisions. Approval: https://github.com/FrilLab/frilregistry/pull/7#issuecomment-7252913828"
       }
     }
   ]
