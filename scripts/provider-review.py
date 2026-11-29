@@ -34,8 +34,8 @@ def check_transition(before, after, root):
         return
     if before:
         require(after["status"] == before["status"], "Change status in a separate reviewed PR")
-    report_path = root / evidence_path(after["id"])
-    require(report_path.is_file() and report_path.absolute() == report_path.resolve()
+    report_path = root.resolve() / evidence_path(after["id"])
+    require(report_path.is_file() and report_path == report_path.resolve()
             and report_path.stat().st_size <= 8 * proposal.MIB, "Missing or unsafe provider verification report")
     report = read_json(report_path.read_bytes())
     request = report["request"]

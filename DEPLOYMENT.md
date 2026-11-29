@@ -23,7 +23,7 @@ For an initial deployment, provision the Worker and custom domain using the revi
 1. `curl -sS -D headers.txt -o registries.json https://registry.frillab.com/registries.json` succeeds without redirects.
 2. TLS certificate validation succeeds; status is 200; `Content-Type` is `application/json`; cache headers have the configured 60-second freshness; and response bytes exactly match `registries.json` at the deployed source commit.
 3. `/registries.json` returns valid schema-v1 JSON with the reviewed entry status and approval metadata. Verify that an unknown HTTPS path returns 404. Check that HTTP redirects to HTTPS on the canonical host or rejects the request. Record any deviation.
-4. `fril registry discover --json` using a packed CLI succeeds from a clean environment. Record the UTC verification time, source commit, validation and deployment runs, response headers, SHA-256 and CLI version in the FrilAdd release record.
+4. `npx --yes friladd@0.2.3 registry discover --json` using the published CLI succeeds from a clean environment. Record the UTC verification time, source commit, validation and deployment runs, response headers, SHA-256 and CLI version in the FrilAdd release record.
 
 Do not mark the domain deployed based only on a successful Wrangler command. Deployment and public HTTPS response verification are separate gates.
 

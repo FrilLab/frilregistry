@@ -118,6 +118,32 @@ class ProviderAutomation(unittest.TestCase):
             self.assertEqual((consumer / "model.bin").read_bytes(), binary)
             self.assertEqual((consumer / "component.txt").read_text(), "fixture component")
 
+    def test_update_evidence_must_match_current_and_candidate_pins(self):
+        before, candidate = proposal.candidate_entry(proposal.read_json(DIRECTORY), REQUEST, "FrilLab/frilcraft")
+        after = {**ENTRY, **candidate}
+        report = {
+            "request": REQUEST, "before": before, "candidate": candidate,
+            "manifest": {"path": REQUEST["manifest_path"], "sha256": REQUEST["manifest_sha256"]},
+            "license": {"path": REQUEST["license_path"]},
+            "friladd": {"version": proposal.FRILADD, "manifestSha256": REQUEST["manifest_sha256"]},
+        }
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            with self.assertRaisesRegex(ValueError, "Missing or unsafe"):
+                review.check_transition(ENTRY, after, root)
+            path = root / review.evidence_path(ENTRY["id"])
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(report))
+            review.check_transition(ENTRY, after, root)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                review.check_transition({**ENTRY, "manifestSha256": "a" * 64}, after, root)
+            with self.assertRaisesRegex(ValueError, "Change status"):
+                review.check_transition(ENTRY, {**after, "status": "suspended"}, root)
+            report["manifest"]["sha256"] = "a" * 64
+            path.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError, "differs"):
+                review.check_transition(ENTRY, after, root)
+
     def test_approval_must_match_pr_maintainer_and_pin(self):
         after = {**ENTRY, "status": "suspended"}
         url = f"https://github.com/{proposal.REPO}/pull/10#issuecomment-20"
