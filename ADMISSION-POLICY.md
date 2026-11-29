@@ -7,9 +7,9 @@
 An official entry requires all of the following before activation:
 
 - One authorized FrilLab human maintainer may approve an initial official admission or revision update. Record the exact provider identity, Git revision, manifest digest, approving GitHub identity, actual UTC approval time, scope, limitations, and approval link in the directory review metadata.
-- Automated directory/schema/duplicate-key validation succeeds. CI is a format gate only and never approves or merges entries.
+- Required CI checks the catalog format and the recorded human decision. Automated verification supplies evidence only.
 - The owner records source ownership, immutable source and manifest identifiers, exact manifest digest, every declared resource path/hash/size, licensing and provenance, and a manual security review. Do not execute provider code during admission.
-- Before merge, the authorized maintainer records their explicit decision on the exact admission PR. The decision states the provider ID, repository, reviewed commit, manifest digest and scope, or cites an attributable approval of that exact identity and scope. The maintainer merges manually after the required check passes on the final PR head and all review conversations are resolved. Reconfirm approval if the provider bytes or review scope change.
+- Before merge, the authorized maintainer records their explicit decision on the exact admission PR. The decision states the provider ID, repository, reviewed commit, manifest digest and scope using the [approval record format](CONTRIBUTING.md#approve-and-publish). The maintainer merges manually after the required check validates the approval record and passes on the final PR head and all review conversations are resolved. Reconfirm approval if the provider bytes or review scope change.
 - An official ID must use the `fril` namespace and match the lower-case name of its FrilLab-owned repository. Consumers remain responsible for evaluating the reviewed source and their dependencies.
 
 ## Community-provider path

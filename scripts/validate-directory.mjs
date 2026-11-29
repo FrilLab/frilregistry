@@ -27,6 +27,8 @@ function githubRepo(value) {
   assert(url.protocol === 'https:' && url.hostname === 'github.com' && !url.port && !url.username && !url.password && !url.search && !url.hash, 'repository URL is unsafe');
   const parts = url.pathname.split('/').slice(1);
   assert(parts.length === 2 && parts.every(part => /^[A-Za-z0-9._-]+$/u.test(part)), 'repository must identify one canonical owner/repository');
+  assert(parts.every(part => part !== '.' && part !== '..') &&
+    value === `https://github.com/${parts.join('/')}`, 'repository URL is not canonical');
   return parts;
 }
 function validateUrl(value, owner, repo, revision) {
@@ -36,7 +38,8 @@ function validateUrl(value, owner, repo, revision) {
   assert(url.protocol === 'https:' && url.hostname === 'raw.githubusercontent.com' && !url.port && !url.username && !url.password && !url.search && !url.hash, 'registryUrl must use approved origin without suffix');
   const parts = url.pathname.split('/').slice(1);
   assert(parts.length >= 4 && parts[0] === owner && parts[1] === repo && parts[2] === revision, 'registryUrl must match reviewed repository and immutable revision');
-  assert(parts.every(part => part && part !== '.' && part !== '..' && /^[A-Za-z0-9._@-]+$/u.test(part)), 'registryUrl path is unsafe');
+  assert(parts.every(part => part && part !== '.' && part !== '..' && /^[A-Za-z0-9._@-]+$/u.test(part)) &&
+    value === `https://raw.githubusercontent.com/${parts.join('/')}`, 'registryUrl path is unsafe');
 }
 function validUtc(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/u.test(value)) return false;
@@ -69,7 +72,7 @@ function validateDirectory(value) {
     if (entry.tier === 'official') {
       assert(owner === 'FrilLab' && entry.id.startsWith(officialNamespacePrefix) && repo.toLowerCase() === entry.id, 'official entry must use its matching FrilLab repository and namespace');
     } else {
-      assert(!entry.id.startsWith(officialNamespacePrefix) && owner !== 'FrilLab', 'community entry claims the FrilLab namespace or ownership');
+      assert(!entry.id.startsWith(officialNamespacePrefix) && owner.toLowerCase() !== 'frillab', 'community entry claims the FrilLab namespace or ownership');
     }
     assert(!ids.has(entry.id), `duplicate registry ID: ${entry.id}`);
     assert(!urls.has(entry.registryUrl), `duplicate registry URL: ${entry.registryUrl}`);
@@ -129,6 +132,13 @@ function selfTest() {
     sample({ registryUrl: 'https://raw.githubusercontent.com/FrilLab/frilcraft/0123456789abcdef0123456789abcdef01234567/%2e%2e/secret' }),
     sample({ review: { reviewedAt: '2026-02-29T00:00:00Z', reviewer: 'maintainer', notes: 'x' } }),
     sample({ id: 'frilphysics', tier: 'community' }),
+    sample({ repository: 'https://github.com/other/../FrilLab/frilcraft' }),
+    sample({ registryUrl: 'https://raw.githubusercontent.com/FrilLab/frilcraft/0123456789abcdef0123456789abcdef01234567/dir/../registry.json' }),
+    sample({
+      id: 'craft', tier: 'community', publisher: 'github:frillab',
+      repository: 'https://github.com/frillab/frilcraft',
+      registryUrl: 'https://raw.githubusercontent.com/frillab/frilcraft/0123456789abcdef0123456789abcdef01234567/registry.json',
+    }),
     sample({ id: 'frilphysics', repository: 'https://github.com/FrilLab/other' }),
   ]) {
     let rejected = false;
