@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "id": "org.example.disclosure",
+  "name": "example-ui",
+  "items": [
+    {
+      "id": "disclosure",
+      "version": "1.0.0",
+      "kind": "component",
+      "license": {
+        "id": "MIT",
+        "notice": "LICENSE"
+      },
+      "files": [
+        {
+          "source": "disclosure.html",
+          "target": "components/disclosure/disclosure.html",
+          "sha256": "19428ad89b2941546da332bad941111b42188b45c8267bb66dbd01ff4459156b",
+          "size": 138
+        },
+        {
+          "source": "disclosure.css",
+          "target": "components/disclosure/disclosure.css",
+          "sha256": "c8b5e9909467d20e8ab8436f7976fc0800cbda42da8541fc14b133ce97944cd2",
+          "size": 187
+        },
+        {
+          "source": "LICENSE",
+          "target": "components/disclosure/LICENSE",
+          "sha256": "ccba37ae0c8c0fd825da05b09abd1cbcc33fd94fd44d4caa1378505ff5699012",
+          "size": 1085
+        }
+      ]
+    }
+  ]
+}

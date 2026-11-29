@@ -1,0 +1,25 @@
+# FrilRegistry
+
+> FrilLab's public FrilAdd provider directory and onboarding for developers and AI agents. Examples target the published friladd@0.2.3 CLI.
+
+## Guides
+
+- [Provider authoring](https://github.com/FrilLab/frilregistry/blob/main/docs/provider-authoring.md): Custom registries, manifest generation, publication and updates.
+- [AI integration](https://github.com/FrilLab/frilregistry/blob/main/docs/ai-integration.md): Inspect, dry-run, install and integrate resources.
+- [Official admission policy](https://github.com/FrilLab/frilregistry/blob/main/ADMISSION-POLICY.md): Reviewed official admissions and updates. Independent registries need no admission. Public community admission is closed.
+- [Executable examples](https://github.com/FrilLab/frilregistry/tree/main/examples): Source, UI, binary asset, cross-provider dependency and generated manifest.
+
+## FrilAdd v0.2.3 contracts and schemas
+
+- [CLI contract](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/cli-contract.md): Commands, exit codes and structured output.
+- [Registry v1 contract](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/registry-format.md)
+- [Registry v1 schema](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/schemas/registry-v1.schema.json)
+- [Registry v2 contract](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/registry-v2.md)
+- [Registry v2 schema](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/schemas/registry-v2.schema.json)
+- [Public directory contract](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/public-registry.md)
+- [Public directory schema](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/schemas/public-directory-v1.schema.json)
+- [CLI JSON output schema](https://github.com/FrilLab/friladd/blob/v0.2.3/docs/schemas/output-v1.schema.json)
+
+## Discovery
+
+- [Live public directory](https://registry.frillab.com/registries.json): Reviewed provider snapshots and status.

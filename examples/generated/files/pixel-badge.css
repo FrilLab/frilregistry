@@ -1,0 +1,7 @@
+@import "../assets/pixel/pixel.css";
+
+.pixel-badge {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+}

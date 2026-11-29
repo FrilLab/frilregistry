@@ -1,0 +1,27 @@
+{
+  "id": "pixel-badge",
+  "version": "1.0.0",
+  "kind": "component",
+  "license": {
+    "id": "MIT",
+    "notice": "files/LICENSE"
+  },
+  "files": [
+    {
+      "source": "files/pixel-badge.css",
+      "target": "styles/pixel-badge.css"
+    },
+    {
+      "source": "files/LICENSE",
+      "target": "styles/pixel-badge.LICENSE"
+    }
+  ],
+  "dependencies": [
+    {
+      "providerId": "org.example.pixels",
+      "itemId": "blue-pixel",
+      "version": "1.0.0",
+      "manifestSha256": "14250e1addf24b69abc302d816feea9f63d866076d5b26334f43d88377bd7252"
+    }
+  ]
+}

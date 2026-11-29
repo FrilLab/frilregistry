@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "example-source",
+  "items": [
+    {
+      "name": "clamp",
+      "description": "Clamp a number to a given interval.",
+      "files": [
+        {
+          "source": "clamp.mjs",
+          "target": "lib/clamp/clamp.mjs",
+          "sha256": "2866677a4450ab1204005da2ab0cf28e203a590b16a8755ec0f867c295ca0827"
+        },
+        {
+          "source": "LICENSE",
+          "target": "lib/clamp/LICENSE",
+          "sha256": "ccba37ae0c8c0fd825da05b09abd1cbcc33fd94fd44d4caa1378505ff5699012"
+        }
+      ]
+    }
+  ]
+}

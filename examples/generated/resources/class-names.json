@@ -1,0 +1,26 @@
+{
+  "id": "class-names",
+  "version": "1.0.0",
+  "kind": "other",
+  "license": {
+    "id": "MIT",
+    "notice": "files/LICENSE"
+  },
+  "files": [
+    {
+      "source": "files/class-names.mjs",
+      "target": "lib/class-names.mjs"
+    },
+    {
+      "source": "files/LICENSE",
+      "target": "lib/class-names.LICENSE"
+    }
+  ],
+  "packages": [
+    {
+      "name": "clsx",
+      "spec": "^2.1.1",
+      "kind": "runtime"
+    }
+  ]
+}

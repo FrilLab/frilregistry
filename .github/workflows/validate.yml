@@ -48,6 +48,9 @@ jobs:
         run: |
           npm ci --ignore-scripts
           python3 scripts/test-provider-automation.py
+      - name: Verify authoring examples with published FrilAdd 0.2.3
+        working-directory: proposed
+        run: node scripts/verify-examples.mjs
       - name: Validate schema, directory and admission policy
         working-directory: proposed
         run: |
