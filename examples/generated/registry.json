@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "id": "org.example.helpers",
+  "name": "example-helpers",
+  "items": [
+    {
+      "id": "class-names",
+      "version": "1.0.0",
+      "kind": "other",
+      "license": {
+        "id": "MIT",
+        "notice": "files/LICENSE"
+      },
+      "files": [
+        {
+          "source": "files/class-names.mjs",
+          "target": "lib/class-names.mjs",
+          "sha256": "d91cf3f25a872938d063a99ab2aadc70f80ca6ec860c01490456728dedcd864c",
+          "size": 126
+        },
+        {
+          "source": "files/LICENSE",
+          "target": "lib/class-names.LICENSE",
+          "sha256": "ccba37ae0c8c0fd825da05b09abd1cbcc33fd94fd44d4caa1378505ff5699012",
+          "size": 1085
+        }
+      ],
+      "packages": [
+        {
+          "name": "clsx",
+          "spec": "^2.1.1",
+          "kind": "runtime"
+        }
+      ]
+    },
+    {
+      "id": "pixel-badge",
+      "version": "1.0.0",
+      "kind": "component",
+      "license": {
+        "id": "MIT",
+        "notice": "files/LICENSE"
+      },
+      "files": [
+        {
+          "source": "files/pixel-badge.css",
+          "target": "styles/pixel-badge.css",
+          "sha256": "58ba27fdbae6b12d341f8f48e54045fffcf8caabf14c7580f794102e6684f087",
+          "size": 111
+        },
+        {
+          "source": "files/LICENSE",
+          "target": "styles/pixel-badge.LICENSE",
+          "sha256": "ccba37ae0c8c0fd825da05b09abd1cbcc33fd94fd44d4caa1378505ff5699012",
+          "size": 1085
+        }
+      ],
+      "dependencies": [
+        {
+          "providerId": "org.example.pixels",
+          "itemId": "blue-pixel",
+          "version": "1.0.0",
+          "manifestSha256": "14250e1addf24b69abc302d816feea9f63d866076d5b26334f43d88377bd7252"
+        }
+      ]
+    }
+  ]
+}

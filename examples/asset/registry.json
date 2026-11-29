@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "id": "org.example.pixels",
+  "name": "example-assets",
+  "items": [
+    {
+      "id": "blue-pixel",
+      "version": "1.0.0",
+      "kind": "asset",
+      "license": {
+        "id": "MIT",
+        "notice": "LICENSE"
+      },
+      "files": [
+        {
+          "source": "pixel.png",
+          "target": "assets/pixel/pixel.png",
+          "sha256": "6de9494956f4c7279e8792247b571fbdecaa5c7aa5abeed6be1d49ddf34a092b",
+          "size": 69
+        },
+        {
+          "source": "pixel.css",
+          "target": "assets/pixel/pixel.css",
+          "sha256": "518012fda2537f81b84c4ce36eb464a0606f1b7fd5c1f8fd15b67d9c6767a57d",
+          "size": 80
+        },
+        {
+          "source": "LICENSE",
+          "target": "assets/pixel/LICENSE",
+          "sha256": "ccba37ae0c8c0fd825da05b09abd1cbcc33fd94fd44d4caa1378505ff5699012",
+          "size": 1085
+        }
+      ]
+    }
+  ]
+}
