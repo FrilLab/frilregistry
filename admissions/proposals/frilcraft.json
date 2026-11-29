@@ -1,0 +1,70 @@
+{
+  "artifacts": [
+    {
+      "gitBlob": "0058325cb5f321063bbd6b0cea913154fe4eb51d",
+      "path": "LICENSE",
+      "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752",
+      "size": 1064
+    },
+    {
+      "gitBlob": "17fc1bec70ed2d55062a3e77783cb57588ee06e0",
+      "path": "packages/interactive/src/components/envelope-reveal/EnvelopeReveal.tsx",
+      "sha256": "9c447a4efe8705fc969844364b0a1174997b0dd9c0748ca72f8b1ca35a62ddea",
+      "size": 6042
+    },
+    {
+      "gitBlob": "45852fd538d4d1e4f2b313d0c6f2d948e5c04088",
+      "path": "packages/interactive/src/components/envelope-reveal/index.ts",
+      "sha256": "04968ad358fa11959c461981c6b741b565709617a0d21d78ca799215bbe607c3",
+      "size": 118
+    }
+  ],
+  "before": {
+    "id": "frilcraft",
+    "manifestSha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
+    "registryUrl": "https://raw.githubusercontent.com/FrilLab/frilcraft/a5e57a4cda0a12c4dcce906ea98d20a94f1346a5/registry.json",
+    "repository": "https://github.com/FrilLab/frilcraft",
+    "reviewedRevision": "a5e57a4cda0a12c4dcce906ea98d20a94f1346a5",
+    "status": "active"
+  },
+  "candidate": {
+    "id": "frilcraft",
+    "manifestSha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
+    "registryUrl": "https://raw.githubusercontent.com/FrilLab/frilcraft/9fe26c6b9ccba34df027793d5e2e5f5ed45c69d3/registry.json",
+    "repository": "https://github.com/FrilLab/frilcraft",
+    "reviewedRevision": "9fe26c6b9ccba34df027793d5e2e5f5ed45c69d3",
+    "status": "active"
+  },
+  "dependencies": {},
+  "friladd": {
+    "fileCount": 3,
+    "itemCount": 1,
+    "manifestSha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
+    "registry": "frilcraft",
+    "version": "0.2.3"
+  },
+  "itemLicenses": {},
+  "license": {
+    "gitBlob": "0058325cb5f321063bbd6b0cea913154fe4eb51d",
+    "path": "LICENSE",
+    "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752",
+    "size": 1064
+  },
+  "manifest": {
+    "gitBlob": "086ee2083c68b79c3cbcc57ab30b3a3bf390c15e",
+    "path": "registry.json",
+    "sha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
+    "size": 967
+  },
+  "request": {
+    "issue_number": "4",
+    "license_path": "LICENSE",
+    "manifest_path": "registry.json",
+    "manifest_sha256": "963bbf8bdb7078921bc24bec1523e90d77a50e1b6f4489e44c841be0f581cc22",
+    "operation": "update",
+    "provider_id": "frilcraft",
+    "revision": "9fe26c6b9ccba34df027793d5e2e5f5ed45c69d3"
+  },
+  "schemaVersion": 1,
+  "tree": "0f57d81e65ee64d67ca40a15ba95dd44e366d1b8"
+}
