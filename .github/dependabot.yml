@@ -6,6 +6,11 @@ updates:
       interval: weekly
     open-pull-requests-limit: 1
     groups:
+      codeql-action-major:
+        patterns:
+          - "github/codeql-action"
+          - "github/codeql-action/*"
+        update-types: [major]
       github-actions-routine-updates-1:
         patterns: ["*"]
         update-types: [minor, patch]
