@@ -36,7 +36,7 @@ For FrilAssets, submit the provider manifest once it has portable paths, hashes,
    ````
 
 3. In `registries.json`, record the approving GitHub login in `review.reviewer`, the comment's actual UTC `created_at` in `review.reviewedAt`, and `Approval: <PR comment URL> | Scope: <scope> | Limitations: <limitations>` in `review.notes`. Keep the catalog sorted by ID. Commit the resulting catalog diff to the draft. If a pin, status or scope changes, get a new approval and update the record.
-4. Mark the PR ready. Check that approval matches the exact entry, required `validate` passes on the final head, and all conversations are resolved. Merge manually to protected `main`. Verify the [production deployment](DEPLOYMENT.md#release-and-verification). The report and approval persist in PR and Git history.
+4. Mark the PR ready. Check that approval matches the exact entry, required `validate` passes on the final head, and all conversations are resolved. Merge manually to protected `main`. After validation passes on `main`, run and verify the [manual production deployment](DEPLOYMENT.md#release-and-verification). The report and approval persist in PR and Git history.
 
 ## GitHub permissions and recovery
 
